@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #111827;
+    color: white;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  #root {
+    height: 100dvh;
+    width: 100dvw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@layer utilities {
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .safe-x {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  .neon-green {
+    text-shadow: 0 0 8px #4ade80, 0 0 20px #4ade8060;
+  }
+
+  .neon-blue {
+    text-shadow: 0 0 8px #60a5fa, 0 0 20px #60a5fa60;
+  }
+
+  .neon-red {
+    text-shadow: 0 0 8px #f87171, 0 0 20px #f8717160;
+  }
+
+  .card-glow {
+    box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.15), 0 4px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .btn-press {
+    transition: transform 0.1s ease, opacity 0.1s ease;
+  }
+  .btn-press:active {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+}
